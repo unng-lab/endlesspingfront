@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>EndlessPing</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="toolbar" aria-label="Monitor controls">
+        <div>
+          <p class="eyebrow">EndlessPing</p>
+          <h1>Endpoint Monitor</h1>
+        </div>
+        <div class="actions">
+          <button class="icon-button" id="pause-toggle" type="button" aria-label="Pause monitoring" title="Pause monitoring">
+            <span class="pause-icon"></span>
+          </button>
+          <button class="primary-button" id="add-endpoint" type="button">Add endpoint</button>
+        </div>
+      </section>
+
+      <section class="summary-grid" aria-label="Current status">
+        <article class="summary-tile">
+          <span class="tile-label">Online</span>
+          <strong id="online-count">0</strong>
+        </article>
+        <article class="summary-tile">
+          <span class="tile-label">Average latency</span>
+          <strong id="average-latency">0 ms</strong>
+        </article>
+        <article class="summary-tile">
+          <span class="tile-label">Packet loss</span>
+          <strong id="packet-loss">0%</strong>
+        </article>
+        <article class="summary-tile">
+          <span class="tile-label">Checks</span>
+          <strong id="check-count">0</strong>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <div class="panel endpoints-panel">
+          <div class="panel-header">
+            <h2>Targets</h2>
+          </div>
+          <div class="endpoint-list" id="endpoint-list" aria-live="polite"></div>
+        </div>
+
+        <div class="panel chart-panel">
+          <div class="panel-header chart-header">
+            <div>
+              <h2>Latency</h2>
+              <p id="selected-target">github.com</p>
+            </div>
+            <span class="live-pill" id="live-pill">Live</span>
+          </div>
+          <canvas id="latency-chart" width="980" height="460" aria-label="Latency chart"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="endpoint-dialog">
+      <form method="dialog" class="dialog-form">
+        <div class="dialog-header">
+          <h2>Add endpoint</h2>
+          <button class="icon-button small" value="cancel" type="submit" aria-label="Close" title="Close">
+            <span class="x-icon"></span>
+          </button>
+        </div>
+        <label>
+          Hostname
+          <input id="endpoint-host" name="host" placeholder="status.example.com" autocomplete="off">
+        </label>
+        <menu>
+          <button value="cancel" type="submit">Cancel</button>
+          <button class="primary-button" id="save-endpoint" value="default" type="submit">Save</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
